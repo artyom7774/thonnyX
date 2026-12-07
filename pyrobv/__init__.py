@@ -153,7 +153,7 @@ from pyrobv.core import move_left, move_right, move_up, move_down
 
 from pyrobv.core import wall_is_above, wall_is_beneath, wall_is_on_the_left, wall_is_on_the_right
 
-from pyrobv.core import fill_cell, cell_is_filled
+from pyrobv.core import fill_cell, cell_is_filled, clear_cell
 
 from pyrobv.core import mov
 from pyrobv import task
@@ -171,5 +171,7 @@ wall_down = w_down = wdn = wall_is_beneath
 
 fill = fill_cell
 filled = is_fill = cell_is_filled
+
+clear = clear_cell
 
 run = run_tasks

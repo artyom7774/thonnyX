@@ -2,7 +2,7 @@
 
 import pyrobv.core as rob
 import random
-from pyrobv.tasks import check_filled_cells, find_cells_to_be_filled
+from pyrob.tasks import check_filled_cells, find_cells_to_be_filled
 
 
 class Task:

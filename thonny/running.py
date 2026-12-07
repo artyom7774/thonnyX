@@ -446,7 +446,7 @@ class Runner:
 
                 return
 
-            code = variables.generatePyrobCode(variables.variables.PYROBO_TASK, f"exec(open('code.py', 'r', encoding='utf-8').read())")
+            code = variables.generatePyrobCode(variables.variables.PYROBO_TASK, f"exec(open('code.py', 'r', encoding='utf-8').read(), globals())")
 
             with open("code.py", "w", encoding="utf-8") as file:
                 file.write(variables.variables.CONTENT_TEXT)

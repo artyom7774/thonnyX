@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 
 import pyrobv.core as rob
-from pyrobv.tasks import check_filled_cells, find_cells_to_be_filled, find_filled_cells
+from pyrob.tasks import check_filled_cells, find_cells_to_be_filled, find_filled_cells
 import random
 
 

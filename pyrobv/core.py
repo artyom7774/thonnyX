@@ -285,6 +285,20 @@ def fill_cell():
     if on_cell_type_changed:
         on_cell_type_changed(cur_i, cur_j, CELL_FILLED)
 
+@log_invocation
+@public
+def clear_cell():
+    global field, cur_i, cur_j
+
+    assert field
+    assert 0 <= cur_i <= max_i
+    assert 0 <= cur_j <= max_j
+
+    field[cur_i][cur_j].type = CELL_EMPTY
+
+    if on_cell_type_changed:
+        on_cell_type_changed(cur_i, cur_j, CELL_EMPTY)
+
 
 @log_invocation
 @internal
