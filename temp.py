@@ -1,14 +1,6 @@
-
-from pyrobv import *
-
-import traceback
-
-@task
-def cother_custom_1_2():
-	try:
-		pass
-		exec(open('code.py', 'r', encoding='utf-8').read(), globals())
-	except Exception as e:
-		traceback.print_exc()
-
-run(1)
+print('''Условие: 
+Найти значение выражения x ** 2 / (y + 1) при заданных x, y
+(Упр 1.1 страница 111)
+''')
+print('- | Данные: "1 // 3", Ответ: "1.0", Правильный ответ: "0.25"')
+print('Тесты не пройдены.')
