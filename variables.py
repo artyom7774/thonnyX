@@ -236,3 +236,8 @@ if not variables.SOCKET_WAS_CREATED:
     thr.start()
 
     variables.SOCKET_WAS_CREATED = True
+
+"""
+- fixed bug with not working recursion in robot mode
+- add new robot operation: clear() / clear_cell()
+"""
