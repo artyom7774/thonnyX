@@ -360,6 +360,46 @@ class Workbench(tk.Tk):
                 except Exception:
                     pass
 
+    def openUpdateMenu(self):
+        import requests
+        import logging
+        import zipfile
+        import shutil
+
+        # url = "https://github.com/Nrdnan/thonnyX-data/blob/main/tasks.zip"
+        url = "https://raw.githubusercontent.com/Nrdnan/thonnyX-data/main/tasks.zip"
+        out = "tasks.zip"
+
+        try:
+            headers = {'Accept-Encoding': 'identity'}
+
+            with requests.get(url, stream=True, headers=headers) as r:
+                r.raise_for_status()
+
+                content_type = r.headers.get('content-type', '')
+
+                if 'text/html' in content_type and 'blob' not in url:
+                    logging.error(f"Сервер вернул HTML-страницу, а не файл. Возможно, URL неверен.")
+
+                with open(out, "wb") as file:
+                    for chunk in r.iter_content(chunk_size=8192):
+                        if chunk:
+                            file.write(chunk)
+
+        except Exception as e:
+            logging.error(traceback.format_exc())
+
+            return
+
+        shutil.rmtree("tasks")
+
+        with zipfile.ZipFile("tasks.zip", 'r') as zip_ref:
+            zip_ref.extractall(".")
+
+        os.remove("tasks.zip")
+
+        self.init_menu_task()
+
     def _init_menu(self) -> None:
         self.option_add("*tearOff", tk.FALSE)
         if lookup_style_option("Menubar", "custom", False):
@@ -397,50 +437,10 @@ class Workbench(tk.Tk):
 
         help = self.get_menu("help")
 
-        help.add_command(label="Обновить задачи", command=lambda: openUpdateMenu())
+        help.add_command(label="Обновить задачи", command=lambda: self.openUpdateMenu())
         help.add_command(label="Обновить версию", command=lambda: self.show_update_menu(1))
 
         help.option_clear()
-
-        def openUpdateMenu():
-            import requests
-            import logging
-            import zipfile
-            import shutil
-
-            # url = "https://github.com/Nrdnan/thonnyX-data/blob/main/tasks.zip"
-            url = "https://raw.githubusercontent.com/Nrdnan/thonnyX-data/main/tasks.zip"
-            out = "tasks.zip"
-
-            try:
-                headers = {'Accept-Encoding': 'identity'}
-
-                with requests.get(url, stream=True, headers=headers) as r:
-                    r.raise_for_status()
-
-                    content_type = r.headers.get('content-type', '')
-
-                    if 'text/html' in content_type and 'blob' not in url:
-                        logging.error(f"Сервер вернул HTML-страницу, а не файл. Возможно, URL неверен.")
-
-                    with open(out, "wb") as file:
-                        for chunk in r.iter_content(chunk_size=8192):
-                            if chunk:
-                                file.write(chunk)
-
-            except Exception as e:
-                logging.error(traceback.format_exc())
-
-                return
-
-            shutil.rmtree("tasks")
-
-            with zipfile.ZipFile("tasks.zip", 'r') as zip_ref:
-                zip_ref.extractall(".")
-
-            os.remove("tasks.zip")
-
-            self.init_menu_task()
 
         self.init_menu_task()
 
@@ -448,6 +448,8 @@ class Workbench(tk.Tk):
 
     def show_update_menu(self, confirm: bool = False):
         # TODO ge
+
+        ############################################################################################
 
         if (variables.variables.VERSION_EXISTS and confirm) or variables.variables.VERSION_CAN_BE_UPDATED:
             import tkinter
@@ -535,6 +537,81 @@ class Workbench(tk.Tk):
                 "Новая версия не найдена.",
                 parent = self
             )
+
+        ############################################################################################
+
+        if not confirm:
+            if variables.variables.TASKS_VERSION_EXISTS or variables.variables.TASKS_VERSION_CAN_BE_UPDATED:
+                import tkinter
+                import json
+
+                root = self
+
+                def center_window(window, width, height):
+                    screen_width = window.winfo_screenwidth()
+                    screen_height = window.winfo_screenheight()
+
+                    x = (screen_width - width) // 2
+                    y = (screen_height - height) // 2
+
+                    window.geometry(f"{width}x{height}+{x}+{y}")
+
+                def show_update_dialog():
+                    dialog = tkinter.Toplevel(root)
+                    dialog.title(f"Доступна новая версия заданий {variables.variables.TASKS_NEW_VERSION}")
+                    dialog.resizable(False, False)
+
+                    center_window(dialog, 400, 200)
+
+                    dialog.transient(root)
+                    dialog.grab_set()
+
+                    message = tkinter.Label(
+                        dialog,
+                        text=f"Доступна новая версия заданий {variables.variables.TASKS_NEW_VERSION}\n",
+                        font=("Arial", 10),
+                        justify="center"
+                    )
+                    message.pack(pady=20, padx=20)
+
+                    def download():
+                        self.openUpdateMenu()
+
+                        dialog.destroy()
+
+                    def postpone():
+                        import time
+
+                        with open("version.json", "r", encoding="utf-8") as file:
+                            data = json.load(file)
+
+                        data["time"] = time.time()
+
+                        with open("version.json", "w", encoding="utf-8") as file:
+                            json.dump(data, file, indent=4)
+
+                        dialog.destroy()
+
+                    def cancel():
+                        dialog.destroy()
+
+                    btn_frame = tkinter.Frame(dialog)
+                    btn_frame.pack(pady=10)
+
+                    btn_download = tkinter.Button(btn_frame, text="Скачать", width=10, command=download)
+                    btn_download.pack(side="left", padx=5)
+
+                    btn_postpone = tkinter.Button(btn_frame, text="Отложить", width=10, command=postpone)
+                    btn_postpone.pack(side="left", padx=5)
+
+                    btn_cancel = tkinter.Button(btn_frame, text="Отмена", width=10, command=cancel)
+                    btn_cancel.pack(side="left", padx=5)
+
+                    btn_postpone.focus_set()
+
+                show_update_dialog()
+
+        ############################################################################################
 
     def init_menu_task(self):
         import json

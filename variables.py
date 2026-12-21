@@ -14,6 +14,11 @@ class variables:
     VERSION_CAN_BE_UPDATED = False
     VERSION_EXISTS = False
 
+    TASKS_VERSION_CAN_BE_UPDATED = False
+    TASKS_VERSION_EXISTS = False
+
+    TASKS_NEW_VERSION = None
+
     SOCKET_WAS_CREATED = False
 
     NEW_VERSION = "none"
@@ -50,6 +55,8 @@ def getStringVersion(version):
     return ''.join(version.split("."))
 
 
+####################################################################################################
+
 with open("version.json", "r", encoding="utf-8") as file:
     data = json.load(file)
 
@@ -72,6 +79,33 @@ if new is not None:
             variables.VERSION_CAN_BE_UPDATED = True
 
 variables.NEW_VERSION = new["version"]
+
+####################################################################################################
+
+with open("tasks/settings.json", "r", encoding="utf-8") as file:
+    settings = json.load(file)
+
+TASKS_VERSION = settings["version"]
+
+url = "https://raw.githubusercontent.com/Nrdnan/thonnyX-data/main/tasks/settings.json"
+response = requests.get(url)
+
+ver = json.loads(response.text) if response.status_code == 200 else None
+
+print(ver)
+
+print(time.time(), data["time"], time.time() - data["time"], time.time() - data["time"] > eval(new["update"]))
+
+if ver is not None:
+    if getStringVersion(TASKS_VERSION) < getStringVersion(ver["version"]):
+        variables.TASKS_VERSION_EXISTS = True
+
+        if time.time() - data["time"] > eval(new["update"]):
+            variables.TASKS_VERSION_CAN_BE_UPDATED = True
+
+variables.TASKS_NEW_VERSION = ver["version"]
+
+####################################################################################################
 
 s1 = "\n"
 s2 = "\t"
