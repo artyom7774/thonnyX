@@ -169,6 +169,11 @@ wall_right = w_right = wrt = wall_is_on_the_right
 wall_up = w_up = wup = wall_is_above
 wall_down = w_down = wdn = wall_is_beneath
 
+free_left = f_left = flt = free_is_on_the_leftnot = not wall_is_on_the_left
+free_right = f_right = frt = free_is_on_the_right = not wall_is_on_the_right
+free_up = f_up = fup = free_is_above = not wall_is_above
+free_down = f_down = fdn = free_is_beneath = not wall_is_beneath
+
 fill = fill_cell
 filled = is_fill = cell_is_filled
 
