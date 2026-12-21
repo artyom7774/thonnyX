@@ -273,5 +273,6 @@ if not variables.SOCKET_WAS_CREATED:
 
 """
 - fixed bug with not working recursion in robot mode
-- add new robot operation: clear() / clear_cell()
+- add new robot operation: clear() / clear_cell(), free_is_on_the_left (flt), free_is_on_the_right (frt), free_is_above (fup), free_is_beneath (fdn)
+- auto checking new tasks version 
 """
