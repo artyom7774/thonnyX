@@ -1,42 +1,47 @@
+#!/usr/bin/python3
+
+import pyrobv.core as rob
 import random
 
 
 class Task:
-    geometry = [11, 11]
+    CHECKS = 10
 
-    @staticmethod
-    def generator(map):
+    def load_level(self, n):
+        rob.set_field_size(11, 11)
+
         a = random.randint(1, 7)
         b = random.randint(1, 3)
         c = 1 if random.randint(0, 1) else -1
 
-        row = 10
-        col = 5
+        rob.goto(10, 5)
 
         for i in range(a):
-            map[[col, row]].wall[1] = True
-            map[[col, row]].wall[3] = True
-            row -= 1
+            rob.put_wall(left=True, right=True)
+            rob.move_up()
 
         if c == 1:
-            map[[col, row]].wall[1] = True
-            map[[col, row]].wall[0] = True
+            rob.put_wall(left=True, top=True)
         else:
-            map[[col, row]].wall[3] = True
-            map[[col, row]].wall[0] = True
+            rob.put_wall(right=True, top=True)
 
         for i in range(b):
             if c == 1:
-                col += 1
+                rob.move_right()
             else:
-                col -= 1
-            map[[col, row]].wall[0] = True
-            map[[col, row]].wall[2] = True
+                rob.move_left()
+            rob.put_wall(top=True, bottom=True)
 
         if c == -1:
-            map[[col, row]].wall[1] = True
+            rob.put_wall(left=True)
         else:
-            map[[col, row]].wall[3] = True
+            rob.put_wall(right=True)
 
-        map[[col, row]].finish = True
-        map[[5, 10]].start = True
+        rob.set_parking_cell(*rob.get_pos())
+
+        rob.goto(10, 5)
+
+
+    def check_solution(self):
+
+        return rob.is_parking_point()

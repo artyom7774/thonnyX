@@ -116,7 +116,7 @@ from pyrobx import *
 language("ru.json")
 
 var = "{task}"[1:]
-var = "tasks/pyrob/" + var[:var.find('_')] + "/" + var[var.find('_') + 1:] + ".py"
+var = "tasks/pyrobx/" + var[:var.find('_')] + "/" + var[var.find('_') + 1:] + ".py"
 
 run(var).speed = {variables.SPEED_CAPACITY}
 

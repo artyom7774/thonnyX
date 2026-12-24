@@ -1,17 +1,29 @@
+#!/usr/bin/python3
+
+import pyrobv.core as rob
 import random
 
 
 class Task:
-    geometry = [20, 10]
+    CHECKS = 10
 
-    @staticmethod
-    def generator(map):
+    def load_level(self, n):
+        rob.set_field_size(10, 20)
+
         j = random.randint(2, 6)
         l = random.randint(5, 10)
         i = random.randint(2, 8)
 
-        for col in range(j, j + l + 1):
-            map[[col, i]].wall[2] = True
+        rob.goto(i, j)
+        for k in range(j, j+l+1):
+            rob.put_wall(bottom=True)
+            rob.move_right()
 
-        map[[j + l + 1, i]].finish = True
-        map[[1, i]].start = True
+        rob.set_parking_cell(*rob.get_pos())
+
+        rob.goto(i, 1)
+
+
+    def check_solution(self):
+
+        return rob.is_parking_point()

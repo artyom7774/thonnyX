@@ -1,20 +1,31 @@
+#!/usr/bin/python3
+
+import pyrobv.core as rob
+from pyrobv.tasks import check_filled_cells
 import random
 
-_m = random.randint(20, 40)
-
-
 class Task:
-    geometry = [_m, 3]
+    CHECKS = 5
 
-    @staticmethod
-    def generator(map):
-        cells = list(range(1, _m))
+    def load_level(self, n):
+
+        m = random.randint(20, 40)
+
+        rob.set_field_size(3, m)
+
+        cells = list(range(1, m))
         random.shuffle(cells)
-        cells = sorted(cells[:random.randint(7, _m - 5)])
+        cells = sorted(cells[:random.randint(7, m-5)])
 
         for k, i in enumerate(cells):
-            map[[i, 1]].color = 2
-            if k == 4:
-                map[[i, 1]].finish = True
+            rob.goto(1, i)
+            rob.fill_cell()
 
-        map[[0, 1]].start = True
+            if k == 4:
+                rob.set_parking_cell(*rob.get_pos())
+
+        rob.goto(1, 0)
+
+    def check_solution(self):
+
+        return rob.is_parking_point()

@@ -1,38 +1,33 @@
-class Task:
-    geometry = [11, 2]
+#!/usr/bin/python3
 
-    @staticmethod
-    def generator(map):
-        map[[10, 0]].start = True
-        map[[0, 0]].finish = True
-        map[[1, 0]].color = 1
-        map[[2, 0]].color = 1
-        map[[3, 0]].color = 1
-        map[[4, 0]].color = 1
-        map[[5, 0]].color = 1
-        map[[6, 0]].color = 1
-        map[[7, 0]].color = 1
-        map[[8, 0]].color = 1
-        map[[9, 0]].color = 1
-        map[[10, 0]].color = 1
-        map[[1, 1]].color = 1
-        map[[2, 1]].color = 1
-        map[[3, 1]].color = 1
-        map[[4, 1]].color = 1
-        map[[5, 1]].color = 1
-        map[[6, 1]].color = 1
-        map[[7, 1]].color = 1
-        map[[8, 1]].color = 1
-        map[[9, 1]].color = 1
-        map[[10, 1]].color = 1
-        map[[1, 0]].wall = [True, False, False, True]
-        map[[3, 0]].wall = [True, False, False, True]
-        map[[5, 0]].wall = [True, False, False, True]
-        map[[7, 0]].wall = [True, False, False, True]
-        map[[9, 0]].wall = [True, False, False, True]
-        map[[0, 1]].wall = [False, True, True, True]
-        map[[2, 1]].wall = [False, False, True, True]
-        map[[4, 1]].wall = [False, False, True, True]
-        map[[6, 1]].wall = [False, False, True, True]
-        map[[8, 1]].wall = [False, False, True, True]
-        map[[10, 1]].wall = [False, False, True, True]
+import pyrobv.core as rob
+from tasks.pyrob import check_filled_cells, find_cells_to_be_filled
+
+
+class Task:
+    CHECKS = 1
+
+    def load_level(self, n):
+        rob.set_field_size(2, 11)
+        rob.set_parking_cell(0, 0)
+        
+        for k in range(2):
+            for i in range (1, 11):
+                rob.set_cell_type(k, i, rob.CELL_TO_BE_FILLED)
+        
+        self.cells_to_be_filled = find_cells_to_be_filled()
+        
+        for i in range(1, 10, 2):
+           rob.goto(0, i)
+           rob.put_wall(right = True)
+        for i in range(0, 11, 2):
+           rob.goto(1, i)
+           rob.put_wall(right = True)  
+        
+        rob.goto(0, 10)
+
+    def check_solution(self):
+        if not rob.is_parking_point():
+            return False
+
+        return check_filled_cells(self.cells_to_be_filled)

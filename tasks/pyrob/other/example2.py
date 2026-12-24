@@ -1,13 +1,18 @@
-import random
+#!/usr/bin/python3
 
-_m = random.randint(5, 10)
-_n = random.randint(5, 10)
+import pyrobv.core as rob
+import random
 
 
 class Task:
-    geometry = [_n, _m]
+    CHECKS = 3
 
-    @staticmethod
-    def generator(map):
-        map[[0, 0]].start = True
-        map[[_n - 1, _m - 1]].finish = True
+    def load_level(self, n):
+        self.m = random.randint(5, 10)
+        self.n = random.randint(5, 10)
+
+        rob.set_field_size(self.m, self.n)
+        rob.goto(0, 0)
+
+    def check_solution(self):
+        return rob.get_pos() == (self.m-1, self.n-1)
