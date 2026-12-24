@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import ast
 import collections
+import hashlib
 import importlib
 import os.path
 import pkgutil
@@ -13,12 +14,15 @@ import sys
 import tkinter as tk
 import tkinter.font as tk_font
 import traceback
+import uuid
 import webbrowser
 from logging import getLogger
 from threading import Thread
 from tkinter import messagebox, ttk
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple, Type, Union, cast
 from warnings import warn
+
+from thonny.tracker import TrackedTk
 
 import thonny
 import variables
@@ -64,6 +68,24 @@ from thonny.ui_utils import (
 
 logger = getLogger(__name__)
 
+# ═══════════════════════════════════════════════════════════════════
+#  Метрика Amplitude
+# ═══════════════════════════════════════════════════════════════════
+
+
+def _compute_user_id() -> str:
+    """Стабильный ID по машине+хосту. Не привязан к аккаунту."""
+    try:
+        raw = f"{uuid.getnode()}-{socket.gethostname()}"
+    except Exception:
+        raw = str(uuid.uuid4())
+    return "thonnyx_" + hashlib.sha256(raw.encode()).hexdigest()[:16]
+
+
+AMPLITUDE_API_KEY = "3d40f9107cf34a425e8406a880bd52da"        # ← вставьте ключ из amplitude.com
+AMPLITUDE_APP_VERSION = "1.0"            # ← версия вашего приложения
+AMPLITUDE_USER_ID = _compute_user_id()
+
 SERVER_SUCCESS = "OK"
 SIMPLE_MODE_VIEWS = ["ShellView"]
 
@@ -90,7 +112,7 @@ OBSOLETE_PLUGINS = [
 ]
 
 
-class Workbench(tk.Tk):
+class Workbench(TrackedTk):
     """
     Thonny's main window and communication hub.
 
@@ -130,7 +152,13 @@ class Workbench(tk.Tk):
         self._tweak_environment()
         self._check_init_server_loop()
 
-        tk.Tk.__init__(self, className="Thonny")
+        TrackedTk.__init__(
+            self,
+            className="Thonny",
+            api_key=AMPLITUDE_API_KEY,
+            user_id=AMPLITUDE_USER_ID,
+            app_version=AMPLITUDE_APP_VERSION,
+        )
         tk.Tk.report_callback_exception = self._on_tk_exception  # type: ignore
         ui_utils.add_messagebox_parent_checker()
         self._event_handlers = {}  # type: Dict[str, Set[Callable]]
@@ -843,7 +871,6 @@ class Workbench(tk.Tk):
             for key, value in allSpeedElements.items():
                 if value.get():
                     variables.variables.SPEED_CAPACITY = int(key)
-
 
     def _load_plugins(self) -> None:
         # built-in plugins
@@ -2796,8 +2823,11 @@ class Workbench(tk.Tk):
         except Exception:
             self.report_exception()
 
-        self.destroy()
-        self._destroyed = True
+        try:
+            self.destroy()
+            self._destroyed = True
+        finally:
+            self._finalize_metrics()
 
     def _on_all_key_presses(self, event):
         if running_on_windows():

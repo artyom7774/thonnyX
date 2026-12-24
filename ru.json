@@ -1,0 +1,10 @@
+{
+    "window.title": "pyrobx",
+
+    "error.not_found_task": "задание не найдено",
+    "error.not_found_start_position": "не найдена стартовая позиция",
+
+    "error.robot_can_not_move": "робот не может двигатся",
+    "error.invalid_color_number": "невозможный номер цвета",
+    "error.impossible_to_fill_this_cell": "невозможно закрасить данную клетку"
+}

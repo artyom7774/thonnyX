@@ -1,30 +1,23 @@
-#!/usr/bin/python3
-
-import pyrobv.core as rob
-from tasks.pyrob import check_filled_cells, find_cells_to_be_filled
-
 class Task:
-    CHECKS = 1
+    geometry = [9, 9]
 
-    def load_level(self, n):
-        rob.set_field_size(9, 9)
-        rob.set_parking_cell(4, 0)
-
-        for i in range (5):
-          rob.set_cell_type(i + 4, i, rob.CELL_TO_BE_FILLED)
-        for i in range (4):
-          rob.set_cell_type(4 - i, i, rob.CELL_TO_BE_FILLED)
-        for i in range (4):
-          rob.set_cell_type(i, i + 4, rob.CELL_TO_BE_FILLED)
-        for i in range (4):
-          rob.set_cell_type(i + 4, 8 - i, rob.CELL_TO_BE_FILLED)  
-        self.cells_to_be_filled = find_cells_to_be_filled()
-      
-        
-        rob.goto(4, 0)
-
-    def check_solution(self):
-        if not rob.is_parking_point():
-            return False
-
-        return check_filled_cells(self.cells_to_be_filled)
+    @staticmethod
+    def generator(map):
+        map[[0, 4]].start = True
+        map[[0, 4]].finish = True
+        map[[4, 0]].color = 1
+        map[[3, 1]].color = 1
+        map[[5, 1]].color = 1
+        map[[2, 2]].color = 1
+        map[[6, 2]].color = 1
+        map[[1, 3]].color = 1
+        map[[7, 3]].color = 1
+        map[[0, 4]].color = 1
+        map[[8, 4]].color = 1
+        map[[1, 5]].color = 1
+        map[[7, 5]].color = 1
+        map[[2, 6]].color = 1
+        map[[6, 6]].color = 1
+        map[[3, 7]].color = 1
+        map[[5, 7]].color = 1
+        map[[4, 8]].color = 1

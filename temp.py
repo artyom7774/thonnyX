@@ -1,14 +1,13 @@
 
-from pyrobv import *
+from pyrobx import *
 
-import traceback
+language("ru.json")
 
-@task
-def c7prim_prim_14_1():
-	try:
-		pass
-		exec(open('code.py', 'r', encoding='utf-8').read(), globals())
-	except Exception as e:
-		traceback.print_exc()
+var = "c7prim_prim_12_1"[1:]
+var = "tasks/pyrob/" + var[:var.find('_')] + "/" + var[var.find('_') + 1:] + ".py"
 
-run(1)
+run(var).speed = 1
+
+exec(open('code.py', 'r', encoding='utf-8').read(), globals())
+
+stop()

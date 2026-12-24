@@ -1,55 +1,46 @@
-#!/usr/bin/python3
-
-import pyrobv.core as rob
-from pyrobv.tasks import check_filled_cells, find_cells_to_be_filled, find_filled_cells
 import random
+
+_l = random.randint(20, 30)
 
 
 class Task:
-    CHECKS = 5
+    geometry = [_l + 1, 13]
 
-    def load_level(self, n):
-        l = random.randint(20, 30)
-        rob.set_field_size(13, l+1)
-
+    @staticmethod
+    def generator(map):
+        l = _l
         corridors = [random.randint(0, 1) for i in range(l)]
 
-        self.filled_cells_number = 0
+        row = 10
+        col = 0
 
-        rob.goto(10, 0)
-        rob.put_wall(top=True, bottom=True)
-        rob.set_cell_type(10, 0, rob.CELL_TO_BE_FILLED)
-        for j in range(l-1):
-            rob.move_right()
-            rob.put_wall(bottom=True)
+        map[[0, 10]].wall[0] = True
+        map[[0, 10]].wall[2] = True
+        map[[0, 10]].color = 1
 
-            if not corridors[j+1]:
-                rob.put_wall(top=True)
-                rob.set_cell_type(10, j+1, rob.CELL_TO_BE_FILLED)
+        for j in range(l - 1):
+            col += 1
+            map[[col, row]].wall[2] = True
+
+            if not corridors[j + 1]:
+                map[[col, row]].wall[0] = True
+                map[[col, row]].color = 1
                 continue
 
             k = random.randint(1, 8)
             for q in range(k):
-                rob.move_up()
-                pos = rob.get_pos()
+                row -= 1
                 if random.randint(0, 1) == 0:
-                    rob.fill_cell()
-                    self.filled_cells_number += 1
+                    map[[col, row]].color = 2
                 else:
-                    rob.set_cell_type(pos[0], pos[1], rob.CELL_TO_BE_FILLED)
-                rob.put_wall(left=True, right=True)
+                    map[[col, row]].color = 1
+                map[[col, row]].wall[1] = True
+                map[[col, row]].wall[3] = True
 
-            rob.put_wall(top=True)
+            map[[col, row]].wall[0] = True
 
             for q in range(k):
-                rob.move_down()
+                row += 1
 
-        self.cells_to_fill = find_cells_to_be_filled() + find_filled_cells()
-
-        rob.set_parking_cell(10, l)
-
-        rob.goto(10, 0)
-
-    def check_solution(self):
-
-        return check_filled_cells(self.cells_to_fill) and rob.is_parking_point() and rob.get_register_value('ax') == self.filled_cells_number
+        map[[l, 10]].finish = True
+        map[[0, 10]].start = True

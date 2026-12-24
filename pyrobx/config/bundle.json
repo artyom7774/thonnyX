@@ -1,0 +1,10 @@
+{
+    "window.title": "pyrobx",
+
+    "error.not_found_task": "not found task",
+    "error.not_found_start_position": "not found start position",
+
+    "error.robot_can_not_move": "robot can't move",
+    "error.invalid_color_number": "invalid color number",
+    "error.impossible_to_fill_this_cell": "impossible to fill this cell"
+}

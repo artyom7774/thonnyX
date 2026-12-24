@@ -111,19 +111,18 @@ s1 = "\n"
 s2 = "\t"
 
 generatePyrobCode = lambda task, code: f"""
-from pyrobv import *
+from pyrobx import *
 
-import traceback
+language("ru.json")
 
-@task
-def {task}():
-{s2}try:
-{s2}{s2}pass
-{s1.join([s2 + s2 + line for line in code.split(s1)])}
-{s2}except Exception as e:
-{s2}{s2}traceback.print_exc()
+var = "{task}"[1:]
+var = "tasks/pyrob/" + var[:var.find('_')] + "/" + var[var.find('_') + 1:] + ".py"
 
-run({variables.SPEED_CAPACITY})
+run(var).speed = {variables.SPEED_CAPACITY}
+
+{code}
+
+stop()
 """
 
 generateTurtleCode = lambda task, code, start: f"""
@@ -275,4 +274,5 @@ if not variables.SOCKET_WAS_CREATED:
 - fixed bug with not working recursion in robot mode
 - add new robot operation: clear() / clear_cell(), free_is_on_the_left (flt), free_is_on_the_right (frt), free_is_above (fup), free_is_beneath (fdn)
 - auto checking new tasks version 
+- transition from pyrob to a custom-built module, pyrobx 
 """
