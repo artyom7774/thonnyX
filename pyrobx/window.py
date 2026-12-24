@@ -19,12 +19,12 @@ class Window:
     padding = 5
     size = 40
 
-    speed = 1
-
     panel_gap = 10
 
     def __init__(self, task: str) -> None:
         variables.window = self
+
+        self._speed = 1
 
         self.root = tkinter.Tk()
         self.root.title(translate("window.title"))
@@ -75,6 +75,14 @@ class Window:
         self.update()
 
         self.root.bind("<Configure>", self.configure)
+
+    @property
+    def speed(self) -> None:
+        return self._speed
+
+    @speed.setter
+    def speed(self, val: int) -> None:
+        self._speed = min(20, max(0.25, val))
 
     def create(self) -> None:
         configs = [("play", self._on_play), ("stop", self._on_stop), ("step", self._on_step)]
