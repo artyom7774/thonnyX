@@ -3,7 +3,7 @@ from pyrobx import *
 
 language("ru.json")
 
-var = "c7prim_prim_12_1"[1:]
+var = "c7upr_upr_12_6"[1:]
 var = "tasks/pyrobx/" + var[:var.find('_')] + "/" + var[var.find('_') + 1:] + ".py"
 
 run(var).speed = 1

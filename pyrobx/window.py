@@ -10,6 +10,7 @@ import importlib.util
 import tkinter
 import atexit
 import typing
+import json
 import time
 import os
 
@@ -19,6 +20,8 @@ class Window:
     size = 40
 
     speed = 1
+
+    panel_gap = 10
 
     def __init__(self, task: str) -> None:
         variables.window = self
@@ -33,6 +36,7 @@ class Window:
 
         self.canvas = tkinter.Canvas(self.root, width=self.width, height=self.height, bg="white")
 
+        self.name = task.split("/")[-1][:-3]
         self.task = None
 
         self.stopped = False
@@ -44,9 +48,15 @@ class Window:
         self.map = Map(0, 0, None)
         self.player = None
 
+        self.title = ""
+        self.description = ""
+
+        self.panel = None
+        self.panel_width = 0
+
         self.load(task)
 
-        self.canvas.pack(expand=True)
+        self.canvas.pack(expand=True, padx=(0, self.panel_width + self.panel_gap if self.panel_width else 0))
 
         self.resizing = False
         self.labels = []
@@ -55,6 +65,8 @@ class Window:
         self.icons = {}
 
         self.create()
+
+        self.create_panel()
 
         self.update()
 
@@ -75,6 +87,25 @@ class Window:
             self.buttons.append(tkinter.Button(self.root, image=self.icons[kind], command=callback, borderwidth=2))
 
         self.refresh()
+
+    def create_panel(self) -> None:
+        if self.panel_width <= 0:
+            return
+
+        self.panel = tkinter.Frame(self.root, width=self.panel_width, bg="#f0f0f0")
+
+        self.panel.place(in_=self.canvas, relx=1.0, x=self.panel_gap, rely=0.0, y=-self.size, anchor="nw", width=self.panel_width, height=self.height + self.padding + 2 + 2 * self.size)
+
+        if self.title:
+            tkinter.Label(self.panel, text=self.title, font=("Verdana", 14, "bold"), bg="#f0f0f0", wraplength=self.panel_width - 8, justify="left", anchor="w").pack(fill="x", padx=4, pady=(10, 4))
+
+        if self.description:
+            text = tkinter.Text(self.panel, wrap="word", font=("Verdana", 10), bg="#f0f0f0", borderwidth=0, highlightthickness=0, relief="flat")
+
+            text.pack(fill="both", expand=True, padx=4, pady=(0, 10))
+
+            text.insert("1.0", self.description)
+            text.config(state="disabled")
 
     def refresh(self) -> None:
         self.buttons[0].config(image=self.icons["pause" if self.running else "play"])
@@ -251,13 +282,21 @@ class Window:
 
         self.task = self.task.Task
 
+        with open(importlib.resources.files("pyrobx.config").joinpath("description.json"), "r", encoding="utf-8") as file:
+            var = json.load(file).get(self.name, {"title": "", "description": ""})
+
+        self.title = var["title"]
+        self.description = var["description"]
+
         self.init(*self.task.geometry, self.task.generator)
 
     def init(self, width: int, height: int, generator: typing.Callable) -> None:
+        self.panel_width = 300 if (self.title or self.description) else 0
+
         self.width = self.size * width
         self.height = self.size * height
 
-        scw = self.size * (width + 2) + 20
+        scw = self.size * (width + 2) + 20 + self.panel_width + (self.panel_gap if self.panel_width else 0)
         sch = self.size * (height + 2) + 20
 
         self.root.geometry(f"{scw}x{sch}+{(self.root.winfo_screenwidth() // 2) - (scw // 2)}+{(self.root.winfo_screenheight() // 2) - (sch // 2)}")
