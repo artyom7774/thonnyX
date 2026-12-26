@@ -12,6 +12,9 @@ class Cell:
         self.start = False
         self.finish = False
 
+        self.temperature = 0
+        self.radiation = 0
+
         self.color = 0
 
     def draw(self, x: int, y: int, window: "Window", canvas: tkinter.Canvas) -> None:

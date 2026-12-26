@@ -1,46 +1,46 @@
-#!/usr/bin/python3
-
-import pyrobv.core as rob
-from tasks.pyrob import check_filled_cells, find_cells_to_be_filled
 import random
 
-class Task:
-    CHECKS = 6
 
-    def load_level(self, n):
-        rob.set_field_size(10, 20)        
+class Task:
+    geometry = [20, 10]
+
+    @staticmethod
+    def generator(map):
         k = random.randint(3, 16)
-        rob.goto(9, k)
+
+        row = 9
+        col = k
         h = random.randint(3, 7)
         for i in range(h):
-            rob.put_wall(right = True, left = True)
-            rob.move_up()
+            map[[col, row]].wall[3] = True
+            map[[col, row]].wall[1] = True
+            row -= 1
+
         x = random.randint(0, 1)
         if x == 0:
-            rob.put_wall(right = True, top = True)
-            rob.move_left()
+            map[[col, row]].wall[3] = True
+            map[[col, row]].wall[0] = True
+            col -= 1
             w = random.randint(1, k - 2)
             for i in range(w):
-                rob.put_wall(top = True, bottom = True)
-                rob.move_left()
-            rob.put_wall(left = True, top = True, bottom = True)
-            pos = rob.get_pos()
-            rob.set_parking_cell(pos[0], pos[1])
+                map[[col, row]].wall[0] = True
+                map[[col, row]].wall[2] = True
+                col -= 1
+            map[[col, row]].wall[1] = True
+            map[[col, row]].wall[0] = True
+            map[[col, row]].wall[2] = True
         else:
-            rob.put_wall(left = True, top = True)
+            map[[col, row]].wall[1] = True
+            map[[col, row]].wall[0] = True
             w = random.randint(1, 20 - k - 3)
-            rob.move_right()
+            col += 1
             for i in range(w):
-                rob.put_wall(top = True, bottom = True)
-                rob.move_right()
-            rob.put_wall(right = True, top = True, bottom = True)
-            pos = rob.get_pos()
-            rob.set_parking_cell(pos[0], pos[1])
-        
-               
-        rob.goto(1, 0)
+                map[[col, row]].wall[0] = True
+                map[[col, row]].wall[2] = True
+                col += 1
+            map[[col, row]].wall[3] = True
+            map[[col, row]].wall[0] = True
+            map[[col, row]].wall[2] = True
 
-        rob.goto(9, k)
-
-    def check_solution(self):
-        return rob.is_parking_point()
+        map[[col, row]].finish = True
+        map[[k, 9]].start = True

@@ -677,7 +677,7 @@ class Workbench(TrackedTk):
 
         for i, value in enumerate(settings):
             var = tk.BooleanVar()
-            var.set(i == 0)
+            var.set(value == variables.variables.SPEED_CAPACITY)
 
             allSpeedElements[str(value)] = var
 
@@ -685,7 +685,7 @@ class Workbench(TrackedTk):
 
         robot.add_separator()
 
-        types = [path for path in os.listdir("tasks/pyrob/") if os.path.isdir(f"tasks/pyrob/{path}")]
+        types = [path for path in os.listdir("tasks/pyrobx/") if os.path.isdir(f"tasks/pyrobx/{path}")]
 
         import pyrobv as pyrob
 
@@ -696,9 +696,9 @@ class Workbench(TrackedTk):
 
             robot.add_cascade(label=type, menu=menu)
 
-            for path in os.listdir(f"tasks/pyrob/{type}/"):
+            for path in os.listdir(f"tasks/pyrobx/{type}/"):
                 display = path.replace(".py", "")
-                name = f"c{type}_{path.replace('.py', '')}"
+                name = f"{path.replace('.py', '')}"
 
                 var = tk.BooleanVar()
 
@@ -707,7 +707,7 @@ class Workbench(TrackedTk):
 
                 allPyroboTasksElements[name] = var
 
-                real = f"tasks/pyrob/{type}/{path}"
+                real = f"tasks/pyrobx/{type}/{path}"
 
                 menu.add_checkbutton(label=f"{name}" if real not in config else config[real], variable=var, command=lambda n = name: setCurrentPyrobo(n))
 
@@ -726,7 +726,7 @@ class Workbench(TrackedTk):
 
         allTurtleTasksElements = {}
 
-        for v1 in os.listdir("tasks/turtle"):
+        for v1 in list(sorted(os.listdir("tasks/turtle"), key=lambda x: (len(x), x))):
             if os.path.isdir(f"tasks/turtle/{v1}") and v1 != "__pycache__":
                 menu = tk.Menu(tearoff=0)
 
@@ -735,7 +735,7 @@ class Workbench(TrackedTk):
                 for v2 in os.listdir(f"tasks/turtle/{v1}"):
                     if v2 != "__pycache__":
                         group = v1
-                        name = f"c{group}_{v2.replace('.py', '')}"
+                        name = f"{group}_{v2.replace('.py', '')}"
 
                         variables.variables.TASKS_PATH_BY_NAME[name] = f"tasks/turtle/{v1}/{v2}"
 
@@ -767,7 +767,7 @@ class Workbench(TrackedTk):
 
         allTasksElements = {}
 
-        for v1 in os.listdir("tasks/tasks"):
+        for v1 in list(sorted(os.listdir("tasks/tasks"), key=lambda x: (len(x), x))):
             if os.path.isdir(f"tasks/tasks/{v1}") and v1 != "__pycache__":
                 menu = tk.Menu(tearoff=0)
 
@@ -776,7 +776,7 @@ class Workbench(TrackedTk):
                 for v2 in os.listdir(f"tasks/tasks/{v1}"):
                     if v2 != "__pycache__":
                         group = v1
-                        name = f"c{group}_{v2.replace('.py', '')}"
+                        name = f"{group}_{v2.replace('.py', '')}"
 
                         variables.variables.TASKS_PATH_BY_NAME[name] = f"tasks/tasks/{v1}/{v2}"
 

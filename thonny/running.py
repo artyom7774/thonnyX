@@ -462,7 +462,7 @@ class Runner:
             start = ""
 
             if variables.variables.TURTLE_TASK != "":
-                with open(f"tasks/turtle/{variables.variables.TURTLE_TASK[1:][:variables.variables.TURTLE_TASK.find('_') - 1]}/{variables.variables.TURTLE_TASK[variables.variables.TURTLE_TASK.find('_') + 1:]}.py", "r") as file:
+                with open(f"tasks/turtle/c{variables.variables.TURTLE_TASK[1:][:variables.variables.TURTLE_TASK.find('_') - 1]}/{variables.variables.TURTLE_TASK[variables.variables.TURTLE_TASK.find('_') + 1:]}.py", "r", encoding="utf-8") as file:
                     start = file.read()
 
             code = variables.generateTurtleCode(variables.variables.TURTLE_TASK, f"exec(open('code.py', 'r', encoding='utf-8').read())", start)

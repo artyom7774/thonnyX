@@ -69,10 +69,32 @@ def player_is_filled() -> bool:
     return window.map[window.player].color >= 2
 
 
+def player_get_radiation() -> int:
+    window = variables.window
+
+    return window.map[window.player].radiation
+
+
+def player_get_temperature() -> int:
+    window = variables.window
+
+    return window.map[window.player].temperature
+
+
 def process(command: typing.Callable, turn: bool = True):
     window = variables.window
 
     if turn:
         window.wait_turn()
 
-    return command()
+    answer = command()
+
+    if hasattr(window.task, "error"):
+        verdict = window.task.error(window.map, window.player)
+
+        if verdict[0]:
+            window.finish(0)
+
+        assert not verdict[0], verdict[1]
+
+    return answer

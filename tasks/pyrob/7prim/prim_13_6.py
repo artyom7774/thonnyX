@@ -1,23 +1,17 @@
-#!/usr/bin/python3
-
-import pyrobv.core as rob
-from tasks.pyrob import check_filled_cells, find_cells_to_be_filled
-
 class Task:
-    CHECKS = 1
+    geometry = [11, 1]
 
-    def load_level(self, n):
-        rob.set_field_size(1, 11)
-        rob.set_parking_cell(0, 10)
-        
-        for i in range (10):
-          rob.set_cell_type(0, i, rob.CELL_TO_BE_FILLED)
-        self.cells_to_be_filled = find_cells_to_be_filled()
-        
-        rob.goto(0, 0)
-
-    def check_solution(self):
-        if not rob.is_parking_point():
-            return False
-
-        return check_filled_cells(self.cells_to_be_filled)
+    @staticmethod
+    def generator(map):
+        map[[0, 0]].start = True
+        map[[10, 0]].finish = True
+        map[[0, 0]].color = 1
+        map[[1, 0]].color = 1
+        map[[2, 0]].color = 1
+        map[[3, 0]].color = 1
+        map[[4, 0]].color = 1
+        map[[5, 0]].color = 1
+        map[[6, 0]].color = 1
+        map[[7, 0]].color = 1
+        map[[8, 0]].color = 1
+        map[[9, 0]].color = 1

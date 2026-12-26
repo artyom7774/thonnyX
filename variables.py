@@ -23,7 +23,7 @@ class variables:
 
     NEW_VERSION = "none"
 
-    SPEED_CAPACITY = 1
+    SPEED_CAPACITY = 5
 
     PYROBO_MODE = False
     TURTLE_MODE = False
@@ -113,17 +113,31 @@ s2 = "\t"
 generatePyrobCode = lambda task, code: f"""
 from pyrobx import *
 
+import socket
+
 language("ru.json")
 
-var = "{task}"[1:]
-var = "tasks/pyrobx/" + var[:var.find('_')] + "/" + var[var.find('_') + 1:] + ".py"
+window = run("tasks/pyrobx/{task.split('_')[0]}/{task}.py")
+window.speed = {variables.SPEED_CAPACITY}
 
-run(var).speed = {variables.SPEED_CAPACITY}
+def function(succsesful):
+    if succsesful:
+        window.draw_player(color="#2bf033")
+
+    else:
+        window.draw_player(color="#cc3838") 
+        
+    with socket.create_connection(("127.0.0.1", 3521), timeout=5) as sock:
+        sock.sendall(str(int(succsesful)).encode())
+
+window.finish = function
 
 {code}
 
 stop()
 """
+
+####################################################################################################
 
 generateTurtleCode = lambda task, code, start: f"""
 from turtle import *
@@ -183,6 +197,8 @@ done()
 
 """
 
+####################################################################################################
+
 generateErrorTaskCode = lambda code, tasks: f"""
 import sys
 
@@ -200,8 +216,10 @@ def input(prompt=""):
     return tasks.pop(0)
 
 {code}
-
+ 
 """
+
+####################################################################################################
 
 
 def work():
@@ -269,10 +287,3 @@ if not variables.SOCKET_WAS_CREATED:
     thr.start()
 
     variables.SOCKET_WAS_CREATED = True
-
-"""
-- fixed bug with not working recursion in robot mode
-- add new robot operation: clear() / clear_cell(), free_is_on_the_left (flt), free_is_on_the_right (frt), free_is_above (fup), free_is_beneath (fdn)
-- auto checking new tasks version 
-- transition from pyrob to a custom-built module, pyrobx 
-"""

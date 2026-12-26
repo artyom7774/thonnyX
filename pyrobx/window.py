@@ -329,7 +329,15 @@ class Window:
 
         for x in range(self.map.width):
             for y in range(self.map.height):
-                self.canvas.create_rectangle(self.padding + x * self.size, self.padding + y * self.size, self.padding + (x + 1) * self.size, self.padding + (y + 1) * self.size, fill=variables.colors[self.map[[x, y]].color], outline="lightgray", width=2)
+                base = variables.rgb(variables.colors[self.map[[x, y]].color])
+                radiation = (129, 253, 73)
+
+                color = tuple([int((base[i] + radiation[i] * self.map[[x, y]].radiation ** 2) / (1 + self.map[[x, y]].radiation ** 2)) for i in range(3)])
+
+                color = variables.hex(color)
+
+                self.canvas.create_rectangle(self.padding + x * self.size, self.padding + y * self.size, self.padding + (x + 1) * self.size, self.padding + (y + 1) * self.size, fill=color, outline="lightgray", width=2)
+
 
         for x in range(self.map.width):
             for y in range(self.map.height):
@@ -344,6 +352,15 @@ class Window:
         r = self.size // 2 - 6
 
         self.canvas.create_oval(cx - r, cy - r, cx + r, cy + r, fill="", outline=color, width=5)
+
+    def finish(self, succsesful: bool) -> None:
+        window = variables.window
+
+        if succsesful:
+            window.draw_player(color="#2bf033")
+
+        else:
+            window.draw_player(color="#cc3838")
 
 
 def mainloop(window: Window) -> None:
@@ -369,16 +386,16 @@ def stop() -> None:
 
     succsesful = True
 
-    if not window.map[window.player].finish:
-        succsesful = False
+    if not hasattr(window.task, "stop"):
+        if not window.map[window.player].finish:
+            succsesful = False
 
-    for x in range(window.map.width):
-        for y in range(window.map.height):
-            if window.map[[x, y]].color == 1:
-                succsesful = False
-
-    if succsesful:
-        window.draw_player(color="#2bf033")
+        for x in range(window.map.width):
+            for y in range(window.map.height):
+                if window.map[[x, y]].color == 1:
+                    succsesful = False
 
     else:
-        window.draw_player(color="#cc3838")
+        succsesful = window.task.stop(window.map, window.player)
+
+    window.finish(succsesful)

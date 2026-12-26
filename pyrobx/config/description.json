@@ -1,195 +1,195 @@
 {
     "prim_12_1": {
-        "title": "7prim/prim_12_1.py",
-        "description": "7prim/prim_12_1.py"
+        "title": "prim/prim_12_1.py",
+        "description": "prim/prim_12_1.py"
     },
     "prim_12_10": {
-        "title": "7prim/prim_12_10.py",
-        "description": "7prim/prim_12_10.py"
+        "title": "prim/prim_12_10.py",
+        "description": "prim/prim_12_10.py"
     },
     "prim_12_11": {
-        "title": "7prim/prim_12_11.py",
-        "description": "7prim/prim_12_11.py"
+        "title": "prim/prim_12_11.py",
+        "description": "prim/prim_12_11.py"
     },
     "prim_12_12": {
-        "title": "7prim/prim_12_12.py",
-        "description": "7prim/prim_12_12.py"
+        "title": "prim/prim_12_12.py",
+        "description": "prim/prim_12_12.py"
     },
     "prim_12_8": {
-        "title": "7prim/prim_12_8.py",
-        "description": "7prim/prim_12_8.py"
+        "title": "prim/prim_12_8.py",
+        "description": "prim/prim_12_8.py"
     },
     "prim_12_9": {
-        "title": "7prim/prim_12_9.py",
-        "description": "7prim/prim_12_9.py"
+        "title": "prim/prim_12_9.py",
+        "description": "prim/prim_12_9.py"
     },
     "prim_13_6": {
-        "title": "7prim/prim_13_6.py",
-        "description": "7prim/prim_13_6.py"
+        "title": "prim/prim_13_6.py",
+        "description": "prim/prim_13_6.py"
     },
     "prim_13_7": {
-        "title": "7prim/prim_13_7.py",
-        "description": "7prim/prim_13_7.py"
+        "title": "prim/prim_13_7.py",
+        "description": "prim/prim_13_7.py"
     },
     "prim_14_1": {
-        "title": "7prim/prim_14_1.py",
-        "description": "7prim/prim_14_1.py"
+        "title": "prim/prim_14_1.py",
+        "description": "prim/prim_14_1.py"
     },
     "prim_14_5": {
-        "title": "7prim/prim_14_5.py",
-        "description": "7prim/prim_14_5.py"
+        "title": "prim/prim_14_5.py",
+        "description": "prim/prim_14_5.py"
     },
     "prim_14_6": {
-        "title": "7prim/prim_14_6.py",
-        "description": "7prim/prim_14_6.py"
+        "title": "prim/prim_14_6.py",
+        "description": "prim/prim_14_6.py"
     },
     "prim_15_5": {
-        "title": "7prim/prim_15_5.py",
-        "description": "7prim/prim_15_5.py"
+        "title": "prim/prim_15_5.py",
+        "description": "prim/prim_15_5.py"
     },
     "prim_15_6": {
-        "title": "7prim/prim_15_6.py",
-        "description": "7prim/prim_15_6.py"
+        "title": "prim/prim_15_6.py",
+        "description": "prim/prim_15_6.py"
     },
     "prim_15_7": {
-        "title": "7prim/prim_15_7.py",
-        "description": "7prim/prim_15_7.py"
+        "title": "prim/prim_15_7.py",
+        "description": "prim/prim_15_7.py"
     },
     "prim_15_8": {
-        "title": "7prim/prim_15_8.py",
-        "description": "7prim/prim_15_8.py"
+        "title": "prim/prim_15_8.py",
+        "description": "prim/prim_15_8.py"
     },
     "prim_16_1": {
-        "title": "7prim/prim_16_1.py",
-        "description": "7prim/prim_16_1.py"
+        "title": "prim/prim_16_1.py",
+        "description": "prim/prim_16_1.py"
     },
     "prim_16_2": {
-        "title": "7prim/prim_16_2.py",
-        "description": "7prim/prim_16_2.py"
+        "title": "prim/prim_16_2.py",
+        "description": "prim/prim_16_2.py"
     },
     "prim_16_3": {
-        "title": "7prim/prim_16_3.py",
-        "description": "7prim/prim_16_3.py"
+        "title": "prim/prim_16_3.py",
+        "description": "prim/prim_16_3.py"
     },
     "__pycache__": {
         "title": "other/__pycache__",
         "description": "other/__pycache__"
     },
     "upr_12_1": {
-        "title": "7upr/upr_12_1.py",
-        "description": "7upr/upr_12_1.py"
+        "title": "upr/upr_12_1.py",
+        "description": "upr/upr_12_1.py"
     },
     "upr_12_6": {
-        "title": "7upr/upr_12_6.py",
-        "description": "7upr/upr_12_6.py"
+        "title": "upr/upr_12_6.py",
+        "description": "upr/upr_12_6.py"
     },
     "upr_12_7": {
-        "title": "7upr/upr_12_7.py",
-        "description": "7upr/upr_12_7.py"
+        "title": "upr/upr_12_7.py",
+        "description": "upr/upr_12_7.py"
     },
     "upr_12_8": {
-        "title": "7upr/upr_12_8.py",
-        "description": "7upr/upr_12_8.py"
+        "title": "upr/upr_12_8.py",
+        "description": "upr/upr_12_8.py"
     },
     "upr_13_3": {
-        "title": "7upr/upr_13_3.py",
-        "description": "7upr/upr_13_3.py"
+        "title": "upr/upr_13_3.py",
+        "description": "upr/upr_13_3.py"
     },
     "upr_13_4": {
-        "title": "7upr/upr_13_4.py",
-        "description": "7upr/upr_13_4.py"
+        "title": "upr/upr_13_4.py",
+        "description": "upr/upr_13_4.py"
     },
     "upr_13_5": {
-        "title": "7upr/upr_13_5.py",
-        "description": "7upr/upr_13_5.py"
+        "title": "upr/upr_13_5.py",
+        "description": "upr/upr_13_5.py"
     },
     "upr_13_6": {
-        "title": "7upr/upr_13_6.py",
-        "description": "7upr/upr_13_6.py"
+        "title": "upr/upr_13_6.py",
+        "description": "upr/upr_13_6.py"
     },
     "upr_13_7": {
-        "title": "7upr/upr_13_7.py",
-        "description": "7upr/upr_13_7.py"
+        "title": "upr/upr_13_7.py",
+        "description": "upr/upr_13_7.py"
     },
     "upr_13_8": {
-        "title": "7upr/upr_13_8.py",
-        "description": "7upr/upr_13_8.py"
+        "title": "upr/upr_13_8.py",
+        "description": "upr/upr_13_8.py"
     },
     "upr_13_9": {
-        "title": "7upr/upr_13_9.py",
-        "description": "7upr/upr_13_9.py"
+        "title": "upr/upr_13_9.py",
+        "description": "upr/upr_13_9.py"
     },
     "upr_14_1_a": {
-        "title": "7upr/upr_14_1_a.py",
-        "description": "7upr/upr_14_1_a.py"
+        "title": "upr/upr_14_1_a.py",
+        "description": "upr/upr_14_1_a.py"
     },
     "upr_14_1_b": {
-        "title": "7upr/upr_14_1_b.py",
-        "description": "7upr/upr_14_1_b.py"
+        "title": "upr/upr_14_1_b.py",
+        "description": "upr/upr_14_1_b.py"
     },
     "upr_14_2": {
-        "title": "7upr/upr_14_2.py",
-        "description": "7upr/upr_14_2.py"
+        "title": "upr/upr_14_2.py",
+        "description": "upr/upr_14_2.py"
     },
     "upr_14_3": {
-        "title": "7upr/upr_14_3.py",
-        "description": "7upr/upr_14_3.py"
+        "title": "upr/upr_14_3.py",
+        "description": "upr/upr_14_3.py"
     },
     "upr_14_4": {
-        "title": "7upr/upr_14_4.py",
-        "description": "7upr/upr_14_4.py"
+        "title": "upr/upr_14_4.py",
+        "description": "upr/upr_14_4.py"
     },
     "upr_14_5": {
-        "title": "7upr/upr_14_5.py",
-        "description": "7upr/upr_14_5.py"
+        "title": "upr/upr_14_5.py",
+        "description": "upr/upr_14_5.py"
     },
     "upr_14_6": {
-        "title": "7upr/upr_14_6.py",
-        "description": "7upr/upr_14_6.py"
+        "title": "upr/upr_14_6.py",
+        "description": "upr/upr_14_6.py"
     },
     "upr_15_2": {
-        "title": "7upr/upr_15_2.py",
-        "description": "7upr/upr_15_2.py"
+        "title": "upr/upr_15_2.py",
+        "description": "upr/upr_15_2.py"
     },
     "upr_15_5_1": {
-        "title": "7upr/upr_15_5_1.py",
-        "description": "7upr/upr_15_5_1.py"
+        "title": "upr/upr_15_5_1.py",
+        "description": "upr/upr_15_5_1.py"
     },
     "upr_15_5_2": {
-        "title": "7upr/upr_15_5_2.py",
-        "description": "7upr/upr_15_5_2.py"
+        "title": "upr/upr_15_5_2.py",
+        "description": "upr/upr_15_5_2.py"
     },
     "upr_15_6_1": {
-        "title": "7upr/upr_15_6_1.py",
-        "description": "7upr/upr_15_6_1.py"
+        "title": "upr/upr_15_6_1.py",
+        "description": "upr/upr_15_6_1.py"
     },
     "upr_15_6_2": {
-        "title": "7upr/upr_15_6_2.py",
-        "description": "7upr/upr_15_6_2.py"
+        "title": "upr/upr_15_6_2.py",
+        "description": "upr/upr_15_6_2.py"
     },
     "upr_16_1_a": {
-        "title": "7upr/upr_16_1_a.py",
-        "description": "7upr/upr_16_1_a.py"
+        "title": "upr/upr_16_1_a.py",
+        "description": "upr/upr_16_1_a.py"
     },
     "upr_16_1_b": {
-        "title": "7upr/upr_16_1_b.py",
-        "description": "7upr/upr_16_1_b.py"
+        "title": "upr/upr_16_1_b.py",
+        "description": "upr/upr_16_1_b.py"
     },
     "upr_16_2": {
-        "title": "7upr/upr_16_2.py",
-        "description": "7upr/upr_16_2.py"
+        "title": "upr/upr_16_2.py",
+        "description": "upr/upr_16_2.py"
     },
     "upr_16_3": {
-        "title": "7upr/upr_16_3.py",
-        "description": "7upr/upr_16_3.py"
+        "title": "upr/upr_16_3.py",
+        "description": "upr/upr_16_3.py"
     },
     "upr_16_4": {
-        "title": "7upr/upr_16_4.py",
-        "description": "7upr/upr_16_4.py"
+        "title": "upr/upr_16_4.py",
+        "description": "upr/upr_16_4.py"
     },
     "upr_16_5": {
-        "title": "7upr/upr_16_5.py",
-        "description": "7upr/upr_16_5.py"
+        "title": "upr/upr_16_5.py",
+        "description": "upr/upr_16_5.py"
     },
     "custom_1_1": {
         "title": "other/custom_1_1.py",
