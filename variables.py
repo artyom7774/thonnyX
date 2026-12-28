@@ -1,13 +1,34 @@
 # TODO ge
 
+import collections
 import traceback
 import threading
+import functools
 import requests
 import socket
 import json
 import time
 
 TITLE = "Thonny X"
+
+
+class cdict(collections.UserDict):
+    def __init__(self, initial=None, function=None):
+        self.function = function
+
+        super().__init__(initial or {})
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+
+        if self.function:
+            self.function("set", key, value)
+
+    def __delitem__(self, key):
+        super().__delitem__(key)
+
+        if self.function:
+            self.function("delete", key, None)
 
 
 class variables:
@@ -33,26 +54,53 @@ class variables:
     ROROBO_MENU_INFORMATION_LINK = None
     TASKS_MENU_INFORMATION_LINK = None
 
-    RUN_INFORMATION = {
-        "turtle": {},
-
-        "pyrob": {},
-        "tasks": {}
-    }
-
     NOTEBOOK = None
     CONTENT_TEXT = ""
 
     TASKS_PATH_BY_NAME = {}
 
+    SETTINGS = None
+
     TURTLE_TASK = ""
     PYROBO_TASK = ""
     TASK = ""
 
+    RESULTS = {}
+
+    @staticmethod
+    def updateServerInformation(clazz, type, key, value):
+        if not variables.SETTINGS["code"] or variables.SETTINGS["code"] == "----------------":
+            return
+
+        def process():
+            try:
+                response = requests.post(f"{variables.SETTINGS['server']}/post", json={
+                    "code": variables.SETTINGS["code"],
+                    "id": variables.SETTINGS["name"],
+
+                    "task": f"{clazz}_{key}",
+                    "status": value
+                })
+
+            except BaseException as e:
+                print(e)
+
+        thr = threading.Thread(target=lambda: process())
+        thr.daemon = True
+        thr.start()
+
+    RUN_INFORMATION = {
+        "turtle": cdict({}, functools.partial(updateServerInformation, "turtle")),
+
+        "pyrob": cdict({}, functools.partial(updateServerInformation, "pyrob")),
+        "tasks": cdict({}, functools.partial(updateServerInformation, "tasks")),
+    }
+
 
 def getStringVersion(version):
     version = version[1:]
-    return ''.join(version.split("."))
+
+    return "".join(version.split("."))
 
 
 ####################################################################################################
@@ -287,3 +335,33 @@ if not variables.SOCKET_WAS_CREATED:
     thr.start()
 
     variables.SOCKET_WAS_CREATED = True
+
+with open("settings.json", "r", encoding="utf-8") as file:
+    variables.SETTINGS = json.load(file)
+
+
+def update_results():
+    while True:
+        time.sleep(30)
+
+        try:
+            response = requests.get(f"{variables.SETTINGS['server']}/get", params={
+                "code": variables.SETTINGS["code"]
+            })
+
+            if response.status_code == 200:
+                variables.RESULTS = response.json()
+
+                print(variables.RESULTS)
+
+            else:
+                print(response.status_code, response.text)
+
+        except BaseException as e:
+            print(e)
+
+
+if variables.SETTINGS["code"] and variables.SETTINGS["code"] != "----------------" and variables.SETTINGS["teacher"]:
+    thr = threading.Thread(target=lambda: update_results())
+    thr.daemon = True
+    thr.start()

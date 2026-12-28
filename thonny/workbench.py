@@ -461,6 +461,11 @@ class Workbench(TrackedTk):
         self.get_menu("tasks", "Задачи")
         self.get_menu("turtle", "Черепашка")
         self.get_menu("robot", "Робот")
+
+        if variables.variables.SETTINGS["teacher"]:
+            menu = self.get_menu("results", "Результаты")
+            menu.config(postcommand=self.init_menu_results)
+
         self.get_menu("help", tr("Help"))
 
         help = self.get_menu("help")
@@ -499,20 +504,12 @@ class Workbench(TrackedTk):
                 dialog.title(f"Доступна новая версия thonnyX {variables.variables.NEW_VERSION}")
                 dialog.resizable(False, False)
 
-                center_window(dialog, 400, 200)
+                center_window(dialog, 410, 170)
 
                 dialog.transient(root)
                 dialog.grab_set()
 
-                message = tkinter.Label(
-                    dialog,
-                    text=f"Доступна новая версия thonnyX {variables.variables.NEW_VERSION}\n",
-                    font=("Arial", 10),
-                    justify="center"
-                )
-                message.pack(pady=20, padx=20)
-
-                def download():
+                def download(event=None):
                     import webbrowser
 
                     with open("version.json", "r", encoding="utf-8") as file:
@@ -527,7 +524,7 @@ class Workbench(TrackedTk):
 
                     dialog.destroy()
 
-                def postpone():
+                def postpone(event=None):
                     import time
 
                     with open("version.json", "r", encoding="utf-8") as file:
@@ -540,22 +537,45 @@ class Workbench(TrackedTk):
 
                     dialog.destroy()
 
-                def cancel():
+                def cancel(event=None):
                     dialog.destroy()
 
                 btn_frame = tkinter.Frame(dialog)
-                btn_frame.pack(pady=10)
+                btn_frame.pack(side="bottom", fill="x", padx=15, pady=12)
+
+                separator = tkinter.Frame(dialog, height=1, bg="#c8c8c8")
+                separator.pack(side="bottom", fill="x")
+
+                title = tkinter.Label(
+                    dialog,
+                    text=f"Доступна новая версия thonnyX {variables.variables.NEW_VERSION}",
+                    font=("Arial", 13, "bold"),
+                    anchor="w"
+                )
+                title.pack(fill="x", padx=20, pady=(18, 0))
+
+                hint = tkinter.Label(
+                    dialog,
+                    text="Перейти на страницу загрузки?",
+                    font=("Arial", 10),
+                    anchor="w"
+                )
+                hint.pack(fill="x", padx=20, pady=(10, 0))
 
                 btn_download = tkinter.Button(btn_frame, text="Скачать", width=10, command=download)
-                btn_download.pack(side="left", padx=5)
+                btn_download.pack(side="right")
 
                 btn_postpone = tkinter.Button(btn_frame, text="Отложить", width=10, command=postpone)
-                btn_postpone.pack(side="left", padx=5)
+                btn_postpone.pack(side="right", padx=(0, 8))
 
                 btn_cancel = tkinter.Button(btn_frame, text="Отмена", width=10, command=cancel)
-                btn_cancel.pack(side="left", padx=5)
+                btn_cancel.pack(side="right", padx=(0, 8))
 
-                btn_postpone.focus_set()
+                dialog.bind("<Return>", download)
+                dialog.bind("<Escape>", cancel)
+                dialog.protocol("WM_DELETE_WINDOW", cancel)
+
+                btn_download.focus_set()
 
             show_update_dialog()
 
@@ -589,25 +609,17 @@ class Workbench(TrackedTk):
                     dialog.title(f"Доступна новая версия заданий {variables.variables.TASKS_NEW_VERSION}")
                     dialog.resizable(False, False)
 
-                    center_window(dialog, 400, 200)
+                    center_window(dialog, 410, 170)
 
                     dialog.transient(root)
                     dialog.grab_set()
 
-                    message = tkinter.Label(
-                        dialog,
-                        text=f"Доступна новая версия заданий {variables.variables.TASKS_NEW_VERSION}\n",
-                        font=("Arial", 10),
-                        justify="center"
-                    )
-                    message.pack(pady=20, padx=20)
-
-                    def download():
+                    def download(event=None):
                         self.openUpdateMenu()
 
                         dialog.destroy()
 
-                    def postpone():
+                    def postpone(event=None):
                         import time
 
                         with open("version.json", "r", encoding="utf-8") as file:
@@ -620,26 +632,346 @@ class Workbench(TrackedTk):
 
                         dialog.destroy()
 
-                    def cancel():
+                    def cancel(event=None):
                         dialog.destroy()
 
                     btn_frame = tkinter.Frame(dialog)
-                    btn_frame.pack(pady=10)
+                    btn_frame.pack(side="bottom", fill="x", padx=15, pady=12)
+
+                    separator = tkinter.Frame(dialog, height=1, bg="#c8c8c8")
+                    separator.pack(side="bottom", fill="x")
+
+                    title = tkinter.Label(
+                        dialog,
+                        text=f"Доступна новая версия заданий {variables.variables.TASKS_NEW_VERSION}",
+                        font=("Arial", 13, "bold"),
+                        anchor="w"
+                    )
+                    title.pack(fill="x", padx=20, pady=(18, 0))
+
+                    hint = tkinter.Label(
+                        dialog,
+                        text="Установить последнюю версию?",
+                        font=("Arial", 10),
+                        anchor="w"
+                    )
+                    hint.pack(fill="x", padx=20, pady=(10, 0))
 
                     btn_download = tkinter.Button(btn_frame, text="Скачать", width=10, command=download)
-                    btn_download.pack(side="left", padx=5)
+                    btn_download.pack(side="right")
 
                     btn_postpone = tkinter.Button(btn_frame, text="Отложить", width=10, command=postpone)
-                    btn_postpone.pack(side="left", padx=5)
+                    btn_postpone.pack(side="right", padx=(0, 8))
 
                     btn_cancel = tkinter.Button(btn_frame, text="Отмена", width=10, command=cancel)
-                    btn_cancel.pack(side="left", padx=5)
+                    btn_cancel.pack(side="right", padx=(0, 8))
 
-                    btn_postpone.focus_set()
+                    dialog.bind("<Return>", download)
+                    dialog.bind("<Escape>", cancel)
+                    dialog.protocol("WM_DELETE_WINDOW", cancel)
+
+                    btn_download.focus_set()
 
                 show_update_dialog()
 
         ############################################################################################
+
+        if not confirm:
+            import tkinter
+            import json
+
+            root = self
+
+            def center_window(window, width, height):
+                screen_width = window.winfo_screenwidth()
+                screen_height = window.winfo_screenheight()
+
+                x = (screen_width - width) // 2
+                y = (screen_height - height) // 2
+
+                window.geometry(f"{width}x{height}+{x}+{y}")
+
+            def show_update_dialog():
+                dialog = tkinter.Toplevel(root)
+                dialog.title(f"Доступна новая версия заданий {variables.variables.TASKS_NEW_VERSION}")
+                dialog.resizable(False, False)
+
+                center_window(dialog, 400, 170)
+
+                dialog.transient(root)
+                dialog.grab_set()
+
+                def download(event=None):
+                    self.openUpdateMenu()
+                    dialog.destroy()
+
+                def postpone(event=None):
+                    import time
+
+                    with open("version.json", "r", encoding="utf-8") as file:
+                        data = json.load(file)
+
+                    data["time"] = time.time()
+
+                    with open("version.json", "w", encoding="utf-8") as file:
+                        json.dump(data, file, indent=4, ensure_ascii=False)
+
+                    dialog.destroy()
+
+                def cancel(event=None):
+                    dialog.destroy()
+
+                btn_frame = tkinter.Frame(dialog)
+                btn_frame.pack(side="bottom", fill="x", padx=15, pady=12)
+
+                separator = tkinter.Frame(dialog, height=1, bg="#c8c8c8")
+                separator.pack(side="bottom", fill="x")
+
+                title = tkinter.Label(
+                    dialog,
+                    text=f"Доступна новая версия заданий {variables.variables.TASKS_NEW_VERSION}",
+                    font=("Arial", 13, "bold"),
+                    anchor="w"
+                )
+                title.pack(fill="x", padx=20, pady=(18, 0))
+
+                hint = tkinter.Label(
+                    dialog,
+                    text="Установить последнюю версию?",
+                    font=("Arial", 10),
+                    anchor="w"
+                )
+                hint.pack(fill="x", padx=20, pady=(10, 0))
+
+                btn_download = tkinter.Button(btn_frame, text="Скачать", width=10, command=download)
+                btn_download.pack(side="right")
+
+                btn_postpone = tkinter.Button(btn_frame, text="Отложить", width=10, command=postpone)
+                btn_postpone.pack(side="right", padx=(0, 8))
+
+                btn_cancel = tkinter.Button(btn_frame, text="Отмена", width=10, command=cancel)
+                btn_cancel.pack(side="right", padx=(0, 8))
+
+                dialog.bind("<Return>", download)
+                dialog.bind("<Escape>", cancel)
+                dialog.protocol("WM_DELETE_WINDOW", cancel)
+
+                btn_download.focus_set()
+                dialog.wait_window()
+
+            def show_role_dialog():
+                dialog = tkinter.Toplevel(root)
+                dialog.title("Выбор роли")
+                dialog.resizable(False, False)
+
+                dialog.transient(root)
+                dialog.grab_set()
+
+                def cancel(event=None):
+                    dialog.destroy()
+
+                def choose_student(event=None):
+                    dialog.destroy()
+
+                def show_role_step():
+                    for widget in dialog.winfo_children():
+                        widget.destroy()
+
+                    center_window(dialog, 410, 170)
+
+                    btn_frame = tkinter.Frame(dialog)
+                    btn_frame.pack(side="bottom", fill="x", padx=15, pady=12)
+
+                    separator = tkinter.Frame(dialog, height=1, bg="#c8c8c8")
+                    separator.pack(side="bottom", fill="x")
+
+                    title = tkinter.Label(
+                        dialog,
+                        text="Вы ученик или учитель?",
+                        font=("Arial", 13, "bold"),
+                        anchor="w"
+                    )
+                    title.pack(fill="x", padx=20, pady=(18, 0))
+
+                    hint = tkinter.Label(
+                        dialog,
+                        text="Выберите вашу роль для продолжения:",
+                        font=("Arial", 10),
+                        anchor="w"
+                    )
+                    hint.pack(fill="x", padx=20, pady=(10, 0))
+
+                    btn_teacher = tkinter.Button(btn_frame, text="Учитель", width=10, command=show_teacher_step)
+                    btn_teacher.pack(side="right")
+
+                    btn_student = tkinter.Button(btn_frame, text="Ученик", width=10, command=choose_student)
+                    btn_student.pack(side="right", padx=(0, 8))
+
+                    btn_cancel = tkinter.Button(btn_frame, text="Отмена", width=10, command=cancel)
+                    btn_cancel.pack(side="right", padx=(0, 8))
+
+                    dialog.bind("<Return>", lambda e: show_teacher_step())
+                    dialog.bind("<Escape>", cancel)
+                    btn_teacher.focus_set()
+
+                def show_teacher_step():
+                    for widget in dialog.winfo_children():
+                        widget.destroy()
+
+                    center_window(dialog, 420, 310)
+
+                    btn_frame = tkinter.Frame(dialog)
+                    btn_frame.pack(side="bottom", fill="x", padx=15, pady=12)
+
+                    separator = tkinter.Frame(dialog, height=1, bg="#c8c8c8")
+                    separator.pack(side="bottom", fill="x")
+
+                    title = tkinter.Label(
+                        dialog,
+                        text="Режим учителя",
+                        font=("Arial", 13, "bold"),
+                        anchor="w"
+                    )
+                    title.pack(fill="x", padx=20, pady=(18, 0))
+
+                    code_hint = tkinter.Label(
+                        dialog,
+                        text="Введите код класса (16 символов):",
+                        font=("Arial", 10),
+                        anchor="w"
+                    )
+                    code_hint.pack(fill="x", padx=20, pady=(10, 0))
+
+                    code_entry = tkinter.Entry(dialog, font=("Arial", 10))
+                    code_entry.pack(fill="x", padx=20, pady=(6, 0))
+
+                    name_hint = tkinter.Label(
+                        dialog,
+                        text="Введите имя компьютера:",
+                        font=("Arial", 10),
+                        anchor="w"
+                    )
+                    name_hint.pack(fill="x", padx=20, pady=(10, 0))
+
+                    name_entry = tkinter.Entry(dialog, font=("Arial", 10))
+                    name_entry.pack(fill="x", padx=20, pady=(6, 0))
+
+                    if variables.variables.SETTINGS.get("name"):
+                        name_entry.insert(0, str(variables.variables.SETTINGS["name"]))
+
+                    teacher_var = tkinter.BooleanVar(
+                        dialog,
+                        value=bool(variables.variables.SETTINGS.get("teacher", False))
+                    )
+                    teacher_check = tkinter.Checkbutton(
+                        dialog,
+                        text="Компьютер учителя (на нём отображаются результаты)",
+                        variable=teacher_var,
+                        font=("Arial", 10),
+                        anchor="w"
+                    )
+                    teacher_check.pack(fill="x", padx=20, pady=(10, 0))
+
+                    error_label = tkinter.Label(
+                        dialog,
+                        text="",
+                        font=("Arial", 9),
+                        fg="red",
+                        anchor="w"
+                    )
+                    error_label.pack(fill="x", padx=20, pady=(6, 0))
+
+                    def save(event=None):
+                        code_value = code_entry.get()
+                        name_value = name_entry.get().strip()
+
+                        if len(code_value) != 16:
+                            error_label.config(text=f"Длина кода должна быть 16 символов (сейчас: {len(code_value)})")
+                            code_entry.focus_set()
+                            return
+
+                        if not name_value:
+                            error_label.config(text="Введите имя компьютера")
+                            name_entry.focus_set()
+                            return
+
+                        variables.variables.SETTINGS["code"] = code_value
+                        variables.variables.SETTINGS["name"] = name_value
+                        variables.variables.SETTINGS["teacher"] = teacher_var.get()
+
+                        with open("settings.json", "w", encoding="utf-8") as file:
+                            json.dump(variables.variables.SETTINGS, file, indent=4, ensure_ascii=False)
+
+                        dialog.destroy()
+
+                    def ignore(event=None):
+                        variables.variables.SETTINGS["code"] = "----------------"
+
+                        with open("settings.json", "w", encoding="utf-8") as file:
+                            json.dump(variables.variables.SETTINGS, file, indent=4, ensure_ascii=False)
+
+                        dialog.destroy()
+
+                    btn_save = tkinter.Button(btn_frame, text="Сохранить", width=10, command=save)
+                    btn_save.pack(side="right")
+
+                    btn_back = tkinter.Button(btn_frame, text="Назад", width=10, command=show_role_step)
+                    btn_back.pack(side="right", padx=(0, 8))
+
+                    btn_ignore = tkinter.Button(btn_frame, text="Пропустить", width=10, command=ignore)
+                    btn_ignore.pack(side="right", padx=(0, 8))
+
+                    btn_cancel = tkinter.Button(btn_frame, text="Отмена", width=10, command=cancel)
+                    btn_cancel.pack(side="right", padx=(0, 8))
+
+                    dialog.bind("<Return>", save)
+                    dialog.bind("<Escape>", cancel)
+                    code_entry.focus_set()
+
+                dialog.protocol("WM_DELETE_WINDOW", cancel)
+                show_role_step()
+                dialog.wait_window()
+
+            if variables.variables.TASKS_VERSION_EXISTS or variables.variables.TASKS_VERSION_CAN_BE_UPDATED:
+                show_update_dialog()
+
+            if len(str(variables.variables.SETTINGS["code"] or "")) != 16:
+                show_role_dialog()
+
+    def init_menu_results(self):
+        # TODO ge
+
+        results = self.get_menu("results")
+        results.delete(0, "end")
+
+        results.add_command(label="Очистить результаты", command=self.clear_results)
+
+        core = tk.Menu(results, tearoff=0)
+        results.add_cascade(label="Результаты", menu=core)
+
+        for people, result in variables.variables.RESULTS.items():
+            score = tk.Menu(core, tearoff=0)
+            core.add_cascade(label=people, menu=score)
+
+            for task, status in result.items():
+                score.add_cascade(label=f"{task}: {['-', '+'][status]}")
+
+    def clear_results(self):
+        import threading
+        import requests
+
+        def process():
+            try:
+                requests.delete(f"{variables.variables.SETTINGS['server']}/delete", json={
+                    "code": variables.variables.SETTINGS["code"]
+                })
+
+            except BaseException as e:
+                print(e)
+
+        thr = threading.Thread(target=lambda: process())
+        thr.daemon = True
+        thr.start()
 
     def init_menu_task(self):
         import json

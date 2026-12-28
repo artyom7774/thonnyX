@@ -545,8 +545,13 @@ class Runner:
 
                 output += f"print('Все тесты пройдены.')"
 
-            for name, complete in variables.variables.RUN_INFORMATION["tasks"].items():
-                variables.variables.TASKS_MENU_INFORMATION_LINK.add_command(label=f"{name}: {('-', '+')[complete]}")
+            menu = variables.variables.TASKS_MENU_INFORMATION_LINK
+
+            if menu is not None:
+                menu.delete(0, "end")
+
+                for name, complete in variables.variables.RUN_INFORMATION["tasks"].items():
+                    menu.add_command(label=f"{name}: {('-', '+')[complete]}")
 
             with open("temp.py", "w", encoding="utf-8") as file:
                 file.write(output)
