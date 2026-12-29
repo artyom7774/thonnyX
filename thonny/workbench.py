@@ -888,21 +888,30 @@ class Workbench(TrackedTk):
                         if len(code_value) != 16:
                             error_label.config(text=f"Длина кода должна быть 16 символов (сейчас: {len(code_value)})")
                             code_entry.focus_set()
+
                             return
 
                         if not name_value:
                             error_label.config(text="Введите имя компьютера")
                             name_entry.focus_set()
+
                             return
 
                         variables.variables.SETTINGS["code"] = code_value
                         variables.variables.SETTINGS["name"] = name_value
+
                         variables.variables.SETTINGS["teacher"] = teacher_var.get()
 
                         with open("settings.json", "w", encoding="utf-8") as file:
                             json.dump(variables.variables.SETTINGS, file, indent=4, ensure_ascii=False)
 
                         dialog.destroy()
+
+                        from Thonny import run
+
+                        run()
+
+                        self.destroy()
 
                     def ignore(event=None):
                         variables.variables.SETTINGS["code"] = "----------------"
@@ -946,12 +955,12 @@ class Workbench(TrackedTk):
 
         results.add_command(label="Очистить результаты", command=self.clear_results)
 
-        core = tk.Menu(results, tearoff=0)
-        results.add_cascade(label="Результаты", menu=core)
+        if variables.variables.RESULTS.items():
+            results.add_separator()
 
         for people, result in variables.variables.RESULTS.items():
-            score = tk.Menu(core, tearoff=0)
-            core.add_cascade(label=people, menu=score)
+            score = tk.Menu(results, tearoff=0)
+            results.add_cascade(label=people, menu=score)
 
             for task, status in result.items():
                 score.add_cascade(label=f"{task}: {['-', '+'][status]}")
@@ -1053,6 +1062,13 @@ class Workbench(TrackedTk):
         turtle.add_checkbutton(label="Включить", variable=var, command=lambda v=var: setTurtleUsing(v))
         turtle.add_separator()
 
+        turtle.add_cascade(label="Информация", menu=menu, state="disabled")
+
+        turtleGridVar = var = tk.BooleanVar()
+
+        turtle.add_checkbutton(label="Клетчатое поле", variable=var, command=lambda v=var: setTurtleGrid(v))
+        turtle.add_separator()
+
         # turtle.add_cascade(label="Информация", menu=menu)
         # turtle.add_separator()
 
@@ -1140,6 +1156,9 @@ class Workbench(TrackedTk):
                 tasksModeVar.set(0)
 
             variables.variables.TURTLE_MODE = var.get()
+
+        def setTurtleGrid(var):
+            variables.variables.TURTLE_GRID_MODE = var.get()
 
         def setTasksUsing(var):
             if var.get():
