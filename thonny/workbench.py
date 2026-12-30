@@ -258,6 +258,12 @@ class Workbench(TrackedTk):
         self.after(1, self._start_runner)  # Show UI already before waiting for the backend to start
         self.after_idle(self.advertise_ready)
 
+        # TODO ge
+
+        from application import ApplicationEditor
+
+        self.add_view(ApplicationEditor, "Редактор", "se", visible_by_default=False)
+
     def advertise_ready(self):
         self.ready = True
         self.event_generate("WorkbenchReady")
@@ -461,6 +467,7 @@ class Workbench(TrackedTk):
         self.get_menu("tasks", "Задачи")
         self.get_menu("turtle", "Черепашка")
         self.get_menu("robot", "Робот")
+        self.get_menu("application", "Приложение")
 
         if variables.variables.SETTINGS["teacher"]:
             menu = self.get_menu("results", "Результаты")
@@ -953,10 +960,12 @@ class Workbench(TrackedTk):
         results = self.get_menu("results")
         results.delete(0, "end")
 
-        results.add_command(label="Очистить результаты", command=self.clear_results)
+        results.add_command(label="Очистить", command=self.clear_results)
 
-        if variables.variables.RESULTS.items():
-            results.add_separator()
+        results.add_separator()
+
+        if not variables.variables.RESULTS.items():
+            results.add_cascade(label="Данные отсутствуют")
 
         for people, result in variables.variables.RESULTS.items():
             score = tk.Menu(results, tearoff=0)
@@ -993,6 +1002,11 @@ class Workbench(TrackedTk):
             return
 
         # TODO ge
+
+        applicationModeVar = tk.BooleanVar()
+        pyroboModeVar = tk.BooleanVar()
+        turtleModeVar = tk.BooleanVar()
+        tasksModeVar = tk.BooleanVar()
 
         # TODO ROBOT
 
@@ -1052,6 +1066,47 @@ class Workbench(TrackedTk):
 
                 menu.add_checkbutton(label=f"{name}" if real not in config else config[real], variable=var, command=lambda n = name: setCurrentPyrobo(n))
 
+        def setRobotUsing(var):
+            if var.get():
+                variables.variables.TURTLE_MODE = False
+                variables.variables.TASKS_MODE = False
+                variables.variables.APPLIATION_MODE = False
+
+                turtleModeVar.set(0)
+                tasksModeVar.set(0)
+                applicationModeVar.set(0)
+
+                self.hide_view("ApplicationEditor")
+
+            variables.variables.PYROBO_MODE = var.get()
+
+        def setCurrentPyrobo(name):
+            if allPyroboTasksElements[name].get():
+                for key, value in allPyroboTasksElements.items():
+                    if key == name:
+                        continue
+
+                    value.set(False)
+
+                variables.variables.PYROBO_TASK = name
+
+            else:
+                variables.variables.PYROBO_TASK = ""
+
+        def setCurrentSpeed(val):
+            for key, value in allSpeedElements.items():
+                if int(key) == val:
+                    continue
+
+                value.set(False)
+
+            if not allSpeedElements[str(val)].get():
+                allSpeedElements[str(val)].set(True)
+
+            for key, value in allSpeedElements.items():
+                if value.get():
+                    variables.variables.SPEED_CAPACITY = int(key)
+
         # TODO TURTLE
 
         turtle = self.get_menu("turtle")
@@ -1098,6 +1153,36 @@ class Workbench(TrackedTk):
 
         # variables.variables.TURTLE_MENU_INFORMATION_LINK = menu = tk.Menu()
 
+        def setTurtleUsing(var):
+            if var.get():
+                variables.variables.PYROBO_MODE = False
+                variables.variables.TASKS_MODE = False
+                variables.variables.APPLIATION_MODE = False
+
+                pyroboModeVar.set(0)
+                tasksModeVar.set(0)
+                applicationModeVar.set(0)
+
+                self.hide_view("ApplicationEditor")
+
+            variables.variables.TURTLE_MODE = var.get()
+
+        def setTurtleGrid(var):
+            variables.variables.TURTLE_GRID_MODE = var.get()
+
+        def setCurrentTurtle(name):
+            if allTurtleTasksElements[name].get():
+                for key, value in allTurtleTasksElements.items():
+                    if key == name:
+                        continue
+
+                    value.set(False)
+
+                variables.variables.TURTLE_TASK = name
+
+            else:
+                variables.variables.TURTLE_TASK = ""
+
         # TODO TASKS
 
         tasks = self.get_menu("tasks")
@@ -1137,64 +1222,19 @@ class Workbench(TrackedTk):
 
                         menu.add_checkbutton(label=f"{name}", variable=var, command=lambda n=name: setCurrentTask(n))
 
-        def setRobotUsing(var):
-            if var.get():
-                variables.variables.TURTLE_MODE = False
-                variables.variables.TASKS_MODE = False
-
-                turtleModeVar.set(0)
-                tasksModeVar.set(0)
-
-            variables.variables.PYROBO_MODE = var.get()
-
-        def setTurtleUsing(var):
-            if var.get():
-                variables.variables.PYROBO_MODE = False
-                variables.variables.TASKS_MODE = False
-
-                pyroboModeVar.set(0)
-                tasksModeVar.set(0)
-
-            variables.variables.TURTLE_MODE = var.get()
-
-        def setTurtleGrid(var):
-            variables.variables.TURTLE_GRID_MODE = var.get()
-
         def setTasksUsing(var):
             if var.get():
                 variables.variables.TURTLE_MODE = False
                 variables.variables.PYROBO_MODE = False
+                variables.variables.APPLIATION_MODE = False
 
                 pyroboModeVar.set(0)
                 turtleModeVar.set(0)
+                applicationModeVar.set(0)
+
+                self.hide_view("ApplicationEditor")
 
             variables.variables.TASKS_MODE = var.get()
-
-        def setCurrentPyrobo(name):
-            if allPyroboTasksElements[name].get():
-                for key, value in allPyroboTasksElements.items():
-                    if key == name:
-                        continue
-
-                    value.set(False)
-
-                variables.variables.PYROBO_TASK = name
-
-            else:
-                variables.variables.PYROBO_TASK = ""
-
-        def setCurrentTurtle(name):
-            if allTurtleTasksElements[name].get():
-                for key, value in allTurtleTasksElements.items():
-                    if key == name:
-                        continue
-
-                    value.set(False)
-
-                variables.variables.TURTLE_TASK = name
-
-            else:
-                variables.variables.TURTLE_TASK = ""
 
         def setCurrentTask(name):
             if allTasksElements[name].get():
@@ -1209,19 +1249,28 @@ class Workbench(TrackedTk):
             else:
                 variables.variables.TASK = ""
 
-        def setCurrentSpeed(val):
-            for key, value in allSpeedElements.items():
-                if int(key) == val:
-                    continue
+        # TODO APPLICATION
 
-                value.set(False)
+        application = self.get_menu("application")
+        application.delete(0, "end")
 
-            if not allSpeedElements[str(val)].get():
-                allSpeedElements[str(val)].set(True)
+        applicationModeVar = var = tk.BooleanVar()
 
-            for key, value in allSpeedElements.items():
-                if value.get():
-                    variables.variables.SPEED_CAPACITY = int(key)
+        application.add_checkbutton(label="Включить", variable=var, command=lambda v=var: setApplicationUsing(v))
+
+        def setApplicationUsing(var):
+            if var.get():
+                variables.variables.PYROBO_MODE = False
+                variables.variables.TASKS_MODE = False
+                variables.variables.TURTLE_MODE = False
+
+                pyroboModeVar.set(0)
+                turtleModeVar.set(0)
+                tasksModeVar.set(0)
+
+                self.show_view("ApplicationEditor")
+
+            variables.variables.APPLIATION_MODE = var.get()
 
     def _load_plugins(self) -> None:
         # built-in plugins

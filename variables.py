@@ -49,6 +49,7 @@ class variables:
     PYROBO_MODE = False
     TURTLE_MODE = False
     TASKS_MODE = False
+    APPLIATION_MODE = False
 
     TURTLE_GRID_MODE = False
 
